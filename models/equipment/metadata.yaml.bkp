@@ -1,0 +1,43 @@
+# Definition of metadata for equipment. Please do not add ccmm model here,
+# add the ccmm_preset instead.
+Metadata:
+  properties:
+    title:
+      type: fulltext+keyword
+    languages:
+      type: array
+      items:
+        type: vocabulary
+        voicabulary-type: languages
+      Identifier
+        IdentifierType
+      SchemaVersion
+      LandingPage
+      Name
+      Owner
+        ownerName
+        ownerContact
+        ownerIdentifier
+      Manufacturer
+        manufacturerName
+        manufacturerIdentifier
+        manufacturerIdentifierType
+      model
+        modelName
+        modelIdentifier
+        modelIdentifierType
+      Description
+      InstrumentType
+        instrumentTypeName
+        instrumentTypeIdentifier
+
+      MeasuredVariable
+      Date
+        dateType
+      RelatedIdentifier
+        relatedIdentifierType
+        relationType
+        relatedIdentifierName
+      AlternateIdentifier
+        alternateIdentifierType
+

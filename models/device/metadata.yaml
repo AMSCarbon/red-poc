@@ -1,0 +1,80 @@
+#Todo: use snakecase to match cbird
+
+# Helper objects
+#
+Owner:
+  type: object
+  properties:
+    owner_name:
+      type: fulltext
+      required: true
+    owner_contact:
+      type: fulltext
+      required: false
+      hint: Email address of the device owner.
+    owner_identifier:
+      type: fulltext
+      required: false
+    # Should probably have ownerIdentifierType, only relevant when owner_identifer is defined
+    # There are ways to do branching logic. if ownder_identifier != null => required: True
+
+Manufacturer:
+  type: object
+  properties:
+    manufacturer_name:
+      type: fulltext
+      required: true
+    manufacturer_identifier:
+      type: fulltext
+      required: false
+
+Model:
+  type: object
+  properties:
+    model_name:
+      type: fulltext
+      required: true
+    model_identifier:
+      type: fulltext
+      required: false
+
+Metadata:
+  properties:
+    identifier:
+      type: fulltext
+      required: true
+      # Should be unique
+    identifier_type:
+      type: keyword
+      enum: ["handle"]
+      required: true
+      # Would like deafult: handle
+    schema_version:
+      type: fulltext
+      #default: 1.0 It looks like no updates have ever been made.
+      required: true
+    landing_page:
+      # would be nice for this to be a URL type.
+      type: fulltext
+      # The pdinst paper has a list of "unknown value codes". In this case we could use :tba
+      # Explicit. We don't want circular dependency to block record generation. A tad silly tbh.
+      required: false
+    name:
+      type: fulltext
+      required: true
+    owner:
+      type: array
+      items:
+        type: Owner
+      min_items: 1
+    manufacturer:
+      type: array
+      items:
+        type: Manufacturer
+      min_items: 1
+    model:
+      type: Model
+      required: false
+    description:
+      type: fulltext
+      required: false
